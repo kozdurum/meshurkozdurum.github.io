@@ -7,280 +7,334 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Zilla+Slab:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --coal:#181310;
-    --coal-soft:#241c15;
-    --ember:#c23b23;
-    --ember-deep:#8a2916;
-    --brass:#c69a45;
-    --parchment:#f4e6c8;
-    --ink:#2b1608;
-    --smoke:#a8927a;
+  :root {
+    --coal: #181310;
+    --coal-soft: #241c15;
+    --ember: #c23b23;
+    --ember-deep: #8a2916;
+    --brass: #c69a45;
+    --parchment: #f4e6c8;
+    --ink: #2b1608;
+    --smoke: #a8927a;
   }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html,body{
-    background:var(--coal);
-    color:var(--parchment);
-    font-family:'Zilla Slab', serif;
-    -webkit-font-smoothing:antialiased;
+  
+  * { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
   }
-  body{
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    background: var(--coal);
+    color: var(--parchment);
+    font-family: 'Zilla Slab', serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
     background-image:
-      radial-gradient(ellipse 500px 260px at 12% 4%, rgba(194,59,35,0.16), transparent 60%),
-      radial-gradient(ellipse 460px 240px at 92% 14%, rgba(198,154,69,0.10), transparent 60%),
-      radial-gradient(circle 3px at 20% 30%, rgba(198,154,69,0.5), transparent 70%),
-      radial-gradient(circle 2px at 75% 20%, rgba(194,59,35,0.5), transparent 70%),
-      radial-gradient(circle 2px at 85% 45%, rgba(198,154,69,0.4), transparent 70%);
-    padding-bottom:50px;
+      radial-gradient(ellipse 500px 260px at 12% 4%, rgba(194,59,35,0.12), transparent 60%),
+      radial-gradient(ellipse 460px 240px at 92% 14%, rgba(198,154,69,0.08), transparent 60%),
+      radial-gradient(circle 3px at 20% 30%, rgba(198,154,69,0.4), transparent 70%),
+      radial-gradient(circle 2px at 75% 20%, rgba(194,59,35,0.4), transparent 70%),
+      radial-gradient(circle 2px at 85% 45%, rgba(198,154,69,0.3), transparent 70%);
+    padding-bottom: 60px;
   }
 
   /* ---------- HERO ---------- */
-  .hero{
-    position:relative;
-    padding:50px 24px 34px;
-    text-align:center;
-    overflow:hidden;
+  .hero {
+    position: relative;
+    padding: 60px 20px 40px;
+    text-align: center;
+    overflow: hidden;
   }
-  .hero::before{
-    content:"";
-    position:absolute;
-    left:50%; top:-30px;
-    width:360px; height:210px;
-    transform:translateX(-50%);
-    background:radial-gradient(circle, rgba(194,59,35,0.30), rgba(194,59,35,0) 70%);
-    filter:blur(3px);
-    animation:emberGlow 5s ease-in-out infinite;
-    pointer-events:none;
+  .hero::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: -30px;
+    width: 360px; height: 210px;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(194,59,35,0.25), rgba(194,59,35,0) 70%);
+    filter: blur(5px);
+    animation: emberGlow 6s ease-in-out infinite;
+    pointer-events: none;
   }
-  @keyframes emberGlow{
-    0%,100%{opacity:.55; transform:translateX(-50%) scale(1);}
-    50%{opacity:1; transform:translateX(-50%) scale(1.07);}
+  @keyframes emberGlow {
+    0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.05); }
   }
-  .skewers{
-    display:block;
-    margin:0 auto 14px;
-    width:64px; height:34px;
-    position:relative;
-    z-index:1;
+  
+  .skewers {
+    display: block;
+    margin: 0 auto 16px;
+    width: 72px; 
+    height: 38px;
+    position: relative;
+    z-index: 1;
   }
-  .hero h1{
-    position:relative;
-    z-index:1;
-    font-family:'Anton', sans-serif;
-    font-weight:400;
-    letter-spacing:1px;
-    font-size:clamp(30px, 8.2vw, 46px);
-    line-height:.98;
-    color:var(--parchment);
-    text-shadow:0 0 18px rgba(194,59,35,0.35);
+  
+  .hero h1 {
+    position: relative;
+    z-index: 1;
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    font-size: clamp(28px, 9vw, 52px);
+    line-height: 1.05;
+    color: var(--parchment);
+    text-shadow: 0 4px 16px rgba(194,59,35,0.4);
   }
-  .hero h1 .k2{
-    display:block;
-    color:var(--ember);
-    -webkit-text-stroke:1px var(--brass);
+  .hero h1 .k2 {
+    display: block;
+    color: var(--ember);
+    -webkit-text-stroke: 1px var(--brass);
+    margin-top: 4px;
   }
-  .hero .tagline{
-    position:relative; z-index:1;
-    margin-top:14px;
-    font-style:italic;
-    color:var(--smoke);
-    font-size:14.5px;
+  
+  .hero .tagline {
+    position: relative; 
+    z-index: 1;
+    margin-top: 16px;
+    font-style: italic;
+    color: var(--smoke);
+    font-size: clamp(14px, 4vw, 16px);
   }
-  .stamp{
-    position:relative; z-index:1;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    margin-top:18px;
-    padding:6px 16px;
-    border:1.5px dashed var(--brass);
-    border-radius:999px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:10.5px;
-    letter-spacing:3px;
-    text-transform:uppercase;
-    color:var(--brass);
+  
+  .stamp {
+    position: relative; 
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    margin-top: 20px;
+    padding: 6px 20px;
+    border: 1px solid var(--brass);
+    border-radius: 999px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--brass);
+    background: rgba(198,154,69,0.05);
   }
 
   /* ---------- STICKY NAV ---------- */
-  .catnav-wrap{
-    position:sticky;
-    top:0; z-index:10;
-    background:rgba(24,19,16,0.94);
-    backdrop-filter:blur(6px);
-    border-bottom:1px solid rgba(198,154,69,0.25);
+  .catnav-wrap {
+    position: sticky;
+    top: 0; 
+    z-index: 10;
+    background: rgba(24,19,16,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(198,154,69,0.15);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
   }
-  .catnav{
-    display:flex;
-    gap:8px;
-    overflow-x:auto;
-    padding:12px 16px;
-    max-width:620px;
-    margin:0 auto;
-    scrollbar-width:none;
+  
+  .catnav {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 14px 20px;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+    scrollbar-width: none;
   }
-  .catnav::-webkit-scrollbar{display:none;}
-  .catnav a{
-    flex:0 0 auto;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11.5px;
-    letter-spacing:.5px;
-    color:var(--smoke);
-    text-decoration:none;
-    padding:7px 13px;
-    border:1px solid rgba(198,154,69,0.35);
-    border-radius:4px;
-    background:var(--coal-soft);
-    white-space:nowrap;
-    transition:all .15s ease;
+  .catnav::-webkit-scrollbar { display: none; }
+  
+  .catnav::after {
+    content: "";
+    padding-right: 10px;
   }
-  .catnav a:active, .catnav a:focus-visible{
-    color:var(--coal);
-    background:var(--brass);
-    border-color:var(--brass);
+
+  .catnav a {
+    flex: 0 0 auto;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--smoke);
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 1px solid rgba(198,154,69,0.25);
+    border-radius: 6px;
+    background: var(--coal-soft);
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+  
+  .catnav a:hover {
+    color: var(--parchment);
+    border-color: var(--brass);
+  }
+  
+  .catnav a:active, .catnav a:focus-visible {
+    color: var(--coal);
+    background: var(--brass);
+    border-color: var(--brass);
   }
 
   /* ---------- TICKETS ---------- */
-  .menu{
-    max-width:560px;
-    margin:0 auto;
-    padding:36px 20px 0;
+  .menu {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 40px 20px 0;
   }
-  .ticket{
-    position:relative;
-    background:var(--parchment);
-    color:var(--ink);
-    padding:26px 24px 14px;
-    margin-bottom:52px;
-    box-shadow:0 16px 30px -14px rgba(0,0,0,0.55);
+  
+  .ticket {
+    position: relative;
+    background: var(--parchment);
+    color: var(--ink);
+    padding: 32px 28px 20px;
+    margin-bottom: 56px;
+    box-shadow: 0 20px 40px -15px rgba(0,0,0,0.6);
+    border-radius: 0 0 4px 4px;
+    transform: rotate(-0.3deg);
+    transition: transform 0.3s ease;
   }
-  .ticket:nth-child(odd){transform:rotate(-0.6deg);}
-  .ticket:nth-child(even){transform:rotate(0.7deg);}
-  .ticket::before{
-    content:"";
-    position:absolute;
-    top:-9px; left:0; right:0;
-    height:10px;
+  .ticket:nth-child(even) { transform: rotate(0.4deg); }
+  .ticket:hover { transform: translateY(-3px) rotate(0); }
+
+  .ticket::before {
+    content: "";
+    position: absolute;
+    top: -9px; left: 0; right: 0;
+    height: 10px;
     background:
       linear-gradient(-45deg, var(--parchment) 8px, transparent 0) 0 4px,
       linear-gradient(45deg, var(--parchment) 8px, transparent 0) 0 4px;
-    background-repeat:repeat-x;
-    background-size:16px 16px;
+    background-repeat: repeat-x;
+    background-size: 16px 16px;
   }
-  .pin{
-    position:absolute;
-    top:-6px; left:50%;
-    transform:translateX(-50%);
-    width:11px; height:11px;
-    border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, #e0674a, var(--ember-deep));
-    box-shadow:0 2px 3px rgba(0,0,0,0.4);
-    z-index:2;
-  }
-
-  .t-head{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:2px;
-    scroll-margin-top:70px;
-  }
-  .t-head svg{
-    width:24px; height:24px;
-    flex-shrink:0;
-    color:var(--ember);
-  }
-  .t-head h2{
-    font-family:'Anton', sans-serif;
-    font-weight:400;
-    letter-spacing:1px;
-    text-transform:uppercase;
-    font-size:21px;
-    color:var(--ink);
-  }
-  .t-sub{
-    font-style:italic;
-    font-size:12px;
-    color:#7a664c;
-    margin:2px 0 16px 34px;
+  
+  .pin {
+    position: absolute;
+    top: -6px; left: 50%;
+    transform: translateX(-50%);
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #e0674a, var(--ember-deep));
+    box-shadow: 0 3px 5px rgba(0,0,0,0.5);
+    z-index: 2;
   }
 
-  .item{
-    display:flex;
-    align-items:baseline;
-    gap:8px;
-    padding:10px 0;
-    border-bottom:1px dashed #d8c49a;
+  .t-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+    scroll-margin-top: 90px;
   }
-  .item:last-child{border-bottom:none;}
-  .item-name{
-    font-size:15.5px;
-    font-weight:500;
-    color:var(--ink);
+  .t-head svg {
+    width: 26px; height: 26px;
+    flex-shrink: 0;
+    color: var(--ember);
   }
-  .stampbadge{
-    display:inline-block;
-    margin-left:7px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:8.5px;
-    letter-spacing:.5px;
-    text-transform:uppercase;
-    color:var(--ember);
-    border:1.3px dashed var(--ember);
-    border-radius:999px;
-    padding:1px 7px;
-    transform:rotate(-6deg);
-    vertical-align:2px;
+  .t-head h2 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: clamp(22px, 6vw, 26px);
+    color: var(--ink);
   }
-  .item-name .desc{
-    display:block;
-    font-style:italic;
-    font-size:11.5px;
-    color:#8a7658;
-    margin-top:2px;
-  }
-  .leader{
-    flex:1;
-    height:0;
-    border-bottom:2px dotted var(--ember);
-    opacity:.4;
-    margin-bottom:5px;
-  }
-  .price{
-    font-family:'IBM Plex Mono', monospace;
-    font-weight:600;
-    font-size:14.5px;
-    color:var(--ember-deep);
-    white-space:nowrap;
-  }
-  .price::after{
-    content:" ₺";
-    font-size:11px;
-    opacity:.75;
+  .t-sub {
+    font-style: italic;
+    font-size: 13px;
+    color: #7a664c;
+    margin: 0 0 20px 38px;
+    font-weight: 500;
   }
 
-  footer{
-    text-align:center;
-    margin-top:20px;
-    padding:0 24px;
+  .item {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(216, 196, 154, 0.4);
   }
-  footer .afiyet{
-    font-family:'Anton', sans-serif;
-    font-weight:400;
-    font-size:22px;
-    letter-spacing:2px;
-    color:var(--brass);
-    text-transform:uppercase;
+  .item:last-child { border-bottom: none; }
+  
+  .item-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+    max-width: 75%;
   }
-  footer .note{
-    margin-top:10px;
-    font-size:11.5px;
-    color:var(--smoke);
-    font-style:italic;
+  
+  .stampbadge {
+    display: inline-block;
+    margin-left: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--ember);
+    border: 1px solid var(--ember);
+    border-radius: 4px;
+    padding: 2px 6px;
+    vertical-align: middle;
+  }
+  
+  .item-name .desc {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 12.5px;
+    color: #8a7658;
+    margin-top: 4px;
+  }
+  
+  .leader {
+    flex: 1;
+    height: 0;
+    border-bottom: 2px dotted rgba(194,59,35,0.3);
+    margin-bottom: 6px;
+  }
+  
+  .price {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--ember-deep);
+    white-space: nowrap;
+    padding-bottom: 2px;
+  }
+  .price::after {
+    content: " ₺";
+    font-size: 13px;
+    opacity: 0.8;
   }
 
-  @media (min-width:520px){
-    .hero{padding:60px 24px 40px;}
+  footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 0 24px;
+  }
+  footer .afiyet {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: var(--brass);
+    text-transform: uppercase;
+  }
+  footer .note {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--smoke);
+    font-style: italic;
+  }
+
+  @media (min-width: 520px) {
+    .hero { padding: 70px 24px 50px; }
+    .ticket { padding: 36px 36px 24px; }
+    .t-sub { margin-left: 38px; }
   }
 </style>
 </head>
